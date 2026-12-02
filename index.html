@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Órbita de ladrillos</title><link rel="stylesheet" href="./src/game.css"></head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div><p class="category">Arcade</p><h1>Órbita de ladrillos</h1></div>
+    <div class="status" aria-label="Marcador">
+      <div><span>Puntos</span><strong id="points">0000</strong></div>
+      <div><span>Nivel</span><strong id="level">1 / 3</strong></div>
+      <div><span>Vidas</span><strong id="lives">3</strong></div>
+    </div>
+  </header>
+  <div class="frame">
+    <canvas id="board" width="800" height="620" tabindex="0" aria-label="Tablero de Órbita de ladrillos"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="dialog">
+        <h2 id="message">Pulsa para empezar</h2>
+        <p id="detail">Rompe los ladrillos y mantén la bola en juego.</p>
+        <button id="action" type="button">Jugar</button>
+      </div>
+    </div>
+    <p id="announcement" class="sr-only" aria-live="polite"></p>
+  </div>
+  <div class="controls">
+    <div><kbd>←</kbd> <kbd>→</kbd> <span>Desplazar</span></div>
+    <div><kbd>Espacio</kbd> <span>Lanzar</span></div>
+    <div><kbd>P</kbd> <button class="plain" id="pause" type="button" disabled>Pausa</button></div>
+    <button class="plain reset" id="reset" type="button">Reiniciar</button>
+  </div>
+  <p class="tip"><span class="sample">×3</span> Al romper un ladrillo multibola, se multiplican las bolas activas.</p>
+</main>
+<script type="module" src="./src/game.mjs"></script>
+</body></html>

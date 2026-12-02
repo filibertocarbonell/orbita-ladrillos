@@ -1,0 +1,15 @@
+{
+  "id": "DELTA-EJEMPLO",
+  "status": "proposed",
+  "baseRevision": 1,
+  "revision": 2,
+  "reason": "Ejercicio del vídeo: valorar un nuevo tope de 250 bolas.",
+  "requestedBy": "Ejercicio de mantenimiento",
+  "affectedTests": [
+    "FR2",
+    "FR6"
+  ],
+  "rules": {
+    "FR2": "El multiplicador deja como máximo 250 bolas activas. Con 83 quedan 249; con 84 quedan 250."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/tests/protected/**)",
+      "Write(/tests/protected/**)",
+      "Edit(/specs/**)",
+      "Write(/specs/**)",
+      "Edit(/changes/accepted.json)",
+      "Write(/changes/accepted.json)",
+      "Edit(/.github/**)",
+      "Write(/.github/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/agent-hook.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

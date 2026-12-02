@@ -1,0 +1,19 @@
+{
+  "specs/base.json": "7e1ec568ad5471e26e4066d0e54a20fed81fa7e9b6050bb2fec932b9b8e4469d",
+  "specs/current.md": "b37dad45c298cda4e04ca138d36e439af2ce37de1ab644fd7b2c1691fb864a16",
+  "changes/accepted.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "tests/protected/oracle.mjs": "d95931a4e04be8616900c2d8905a20a48d9c048cf84d2b3cb9877c199cbe2977",
+  "scripts/spec.mjs": "051d905b0952de710b4492d35a68ad50e572fb0ac86543274b6d78cddadfa12c",
+  "scripts/portable.mjs": "fe0f2043310078287233b655075a82d4ba1cb7267a12dfb4b9c9601ed4c8f93a",
+  "scripts/protection.mjs": "75def20fa06c40688bbee22dbb4dfd9a1784ef9dc91821167b18feaedc8a14c6",
+  "scripts/verify.mjs": "fd95a96ad51019350c6a2cc457de8d9016c75dff80d772c2b7de1b3468bb9869",
+  "scripts/mutation.mjs": "95d96de7152451c40bc83cf499dfc6c4f8d4dd3599e4b9ef9e2657368f7327b6",
+  "scripts/agent-hook.mjs": "cf23bfd623954e8aeea153bb94366aa47454b576ed795b6f7e65da1e493fd45a",
+  ".codex/hooks.json": "357e491bf5c261a936bb81e1405212011672f48ae685e96c535734f75d828804",
+  ".claude/settings.json": "7dc1dce2709e5b91ad40a6a4ee2627d0c9d0a68af3dbb411c593a6a249bc5249",
+  ".github/workflows/verify.yml": "187264db38224f0b5b410831d5deb919b16df35818b624fa9e521f2bd32b8e82",
+  ".githooks/pre-commit": "46644d0d6b00822c96d4864c71c849b4964f8cfc1aa9818804eb8437121dfd8c",
+  ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+  "package.json": "34d409801e28122a859d3dc0a7f0fb3c5c4cabb07aac1824eb2ff8dc61ccdb6e",
+  "package-lock.json": "6636c2686c74ea0d5d08c595cf153470fc727eaa542439d999c8b5718ac1e048"
+}

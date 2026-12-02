@@ -1,0 +1,4 @@
+/.run/
+/node_modules/
+/desechables/*
+!/desechables/README.md
