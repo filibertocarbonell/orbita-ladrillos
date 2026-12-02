@@ -1,5 +1,5 @@
 // Implementation. Expected results are maintained independently in tests/protected.
-export const MULTIBALL_LIMIT = 200;
+export const MULTIBALL_LIMIT = 201;
 export const MULTIBALL_POINTS = 50;
 export const multiplierTotal = (active) => Math.min(active * 3, MULTIBALL_LIMIT);
 
