@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { multiplierTotal, orderImpacts, destroyImpactedBricks } from '../../src/rules.mjs';
 import { newGame, launch, tick, HEIGHT } from '../../src/engine.mjs';
+import { belowCap, reachesCap, capTestName } from './multiball-cases.mjs';
 
 const brick = (id, x=10, y=100, kind='multiplier', hp=1) => ({ id,x,y,w:62,h:20,kind,hp,alive:true });
 const ball = (id, x=30, y=128, vy=-305) => ({id,x,y,vx:0,vy});
@@ -11,13 +12,27 @@ test('FR1: 1 y 2 bolas producen 3 y 6',()=>{
   assert.equal(multiplierTotal(1),3);
   assert.equal(multiplierTotal(2),6);
 });
-test('FR2: 66 bolas producen 198',()=>assert.equal(multiplierTotal(66),198));
-test('FR2: 67 bolas producen 200',()=>assert.equal(multiplierTotal(67),200));
-test('FR2: propiedad exhaustiva en las 201 entradas válidas',()=>{
-  for(let n=0;n<=200;n+=1){
-    const expected=n<=66 ? n*3 : 200;
+test('FR2: por debajo del límite se conserva el triple',()=>{
+  assert.equal(multiplierTotal(belowCap.input),belowCap.expected);
+});
+test(capTestName,()=>assert.equal(multiplierTotal(reachesCap.input),reachesCap.expected));
+test('FR2: propiedad exhaustiva en las entradas válidas',()=>{
+  for(let n=0;n<=reachesCap.expected;n+=1){
+    const expected=Math.min(n*3,reachesCap.expected);
     assert.equal(multiplierTotal(n),expected);
   }
+});
+test('FR1: un último ladrillo multiplicador puntúa y cierra el nivel sin crear bolas',()=>{
+  const s=newGame();
+  launch(s);
+  s.balls=[ball(0,30,127)];
+  s.bricks=[brick(1)];
+  s.nextBall=1;
+  tick(s);
+  assert.equal(s.score,50);
+  assert.equal(s.phase,'level-clear');
+  assert.equal(s.balls.length,1);
+  assert.equal(s.nextBall,1);
 });
 test('FR3: dos impactos simultáneos producen una destrucción y 50 puntos',()=>{
   const b=brick(10), s={score:0};

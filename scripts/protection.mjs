@@ -4,6 +4,7 @@ const root=new URL('../',import.meta.url);
 const manifest=new URL('specs/protected.sha256.json',root);
 const names=[
   'specs/base.json','specs/current.md','changes/accepted.json','tests/protected/oracle.mjs',
+  'tests/protected/multiball-cases.mjs','tests/browser.test.mjs',
   'scripts/spec.mjs','scripts/portable.mjs','scripts/protection.mjs','scripts/verify.mjs','scripts/mutation.mjs',
   'scripts/agent-hook.mjs','.codex/hooks.json','.claude/settings.json','.github/workflows/verify.yml',
   '.githooks/pre-commit','.gitattributes','package.json','package-lock.json'

@@ -1,8 +1,8 @@
 # Especificación vigente
 
-Generada desde la base y los deltas aceptados. Revisión 1.
+Generada desde la base y los deltas aceptados. Revisión 2.
 
-- **FR1** Al destruir un multiplicador se triplican todas las bolas activas.
+- **FR1** Al destruir un multiplicador se triplican todas las bolas activas si aún quedan ladrillos. Si el multiplicador era el último, se suman sus puntos y se completa el nivel sin crear bolas adicionales.
 - **FR2** El multiplicador deja como máximo 200 bolas activas. Con 66 quedan 198; con 67 quedan 200.
 - **FR3** Cada ladrillo se destruye y puntúa una sola vez, incluso si recibe impactos simultáneos.
 - **FR4** El multiplicador se activa al destruir el ladrillo. Tocar un ladrillo que todavía resiste no lo activa.

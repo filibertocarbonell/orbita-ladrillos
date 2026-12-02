@@ -10,7 +10,7 @@
 ## Protección de main en GitHub
 
 1. En `.github/CODEOWNERS`, añadir una única regla global, por ejemplo `* @organizacion/equipo` con un equipo existente con acceso de escritura. Esta regla cubre también CI, las pruebas, el sello y CODEOWNERS.
-2. Crear la regla para main y exigir pull request, revisión de Code Owners y al menos una aprobación. Descartar aprobaciones antiguas al introducir cambios y requerir que se apruebe el cambio revisable más reciente.
+2. Crear la regla para main y exigir pull request. Cuando haya un revisor independiente con permiso de escritura, exigir revisión de Code Owners y al menos una aprobación. Descartar aprobaciones antiguas cuando cambie el candidato y exigir la aprobación del cambio revisable más reciente.
 3. Exigir el estado `verja` publicado por GitHub Actions y que la rama esté al día. Aplicar las reglas a administradores y mantener vacía la lista de excepciones en el funcionamiento ordinario.
 4. Verificar con una PR de prueba que falla y otra que pasa. Confirmar que no se puede integrar la primera, que un nuevo commit invalida la aprobación y que la segunda requiere la aprobación prevista.
 
@@ -20,6 +20,6 @@ La tarea semanal usa la zona UTC del cron. La programación y las ejecuciones de
 
 Registrar el motivo, responsable, revisión base y casos afectados. Tras la revisión, incorporar el delta a `changes/accepted.json`, regenerar `specs/current.md` con `node scripts/spec.mjs --write`, actualizar oráculo e implementación en la misma propuesta y regenerar el sello con `node scripts/protection.mjs --write`. Validar el candidato con `node scripts/verify.mjs`.
 
-El sello detecta modificaciones respecto de los valores registrados. La revisión remota protege también el código que calcula el sello. Un hook local solo cubre las herramientas y repositorios configurados. La lista de comandos del agente es deliberadamente limitada, y la ejecución de código candidato corresponde a la terminal autorizada o a CI.
+El sello detecta modificaciones respecto de los valores registrados. La revisión independiente del oráculo, el sello, CODEOWNERS y el flujo de CI está pendiente hasta que haya un segundo revisor. Un hook local solo cubre las herramientas y repositorios configurados. La ejecución de código candidato corresponde a la terminal autorizada o a CI.
 
 Fuentes: [Protección de ramas de GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [Hooks de Codex](https://learn.chatgpt.com/docs/hooks).

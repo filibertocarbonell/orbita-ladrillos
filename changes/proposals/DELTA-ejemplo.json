@@ -1,8 +1,8 @@
 {
   "id": "DELTA-EJEMPLO",
   "status": "proposed",
-  "baseRevision": 1,
-  "revision": 2,
+  "baseRevision": 2,
+  "revision": 3,
   "reason": "Ejercicio del vídeo: valorar un nuevo tope de 250 bolas.",
   "requestedBy": "Ejercicio de mantenimiento",
   "affectedTests": [
