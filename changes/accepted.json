@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "DELTA-001",
+    "status": "accepted",
+    "baseRevision": 1,
+    "revision": 2,
+    "reason": "Precisar el comportamiento observado y acordado durante la revisión inicial del piloto.",
+    "requestedBy": "Revisión de Órbita de ladrillos",
+    "approvedBy": "Filiberto Carbonell",
+    "affectedTests": ["FR1"],
+    "rules": {
+      "FR1": "Al destruir un multiplicador se triplican todas las bolas activas si aún quedan ladrillos. Si el multiplicador era el último, se suman sus puntos y se completa el nivel sin crear bolas adicionales."
+    }
+  }
+]

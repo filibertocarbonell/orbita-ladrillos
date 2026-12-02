@@ -28,5 +28,6 @@ function run(args){
 }
 run(['--check','src/game.mjs']);
 run(['--test','tests/protected/oracle.mjs','tests/app.test.mjs','tests/guards.test.mjs']);
+if(process.argv.includes('--browser')) run(['--test','tests/browser.test.mjs']);
 run(['scripts/mutation.mjs']);
 console.log('Verja local superada.');

@@ -16,7 +16,9 @@ Abre http://127.0.0.1:4173. Mueve la pala con las flechas, el ratón o el dedo. 
 node scripts/verify.mjs
 ```
 
-Esta entrada valida el sello de los archivos protegidos, reconstruye la especificación, revisa las dependencias, ejecuta las pruebas y altera el tope de 200 a 201 en una copia temporal para confirmar que el oráculo rechaza la regresión.
+Esta entrada valida el sello de los archivos protegidos, reconstruye la especificación, revisa las dependencias, ejecuta las pruebas y eleva en uno el tope acordado en una copia temporal para confirmar que el oráculo rechaza la regresión.
+
+GitHub Actions ejecuta también la prueba en un navegador Chromium real. Para reproducirla, ejecuta `node scripts/verify.mjs --browser`. Se usa `google-chrome` por defecto. En Windows, indica la ruta de Chrome o Edge en `BROWSER_BIN` antes de ejecutar el comando.
 
 Si un cierre forzado deja `.run/server.json`, comprueba el identificador de proceso y el puerto en el sistema antes de borrar ese registro. Si el servidor sigue activo, usa el script de parada. El registro contiene una credencial temporal y se excluye de Git.
 
@@ -26,6 +28,7 @@ Si un cierre forzado deja `.run/server.json`, comprueba el identificador de proc
 2. Usa la [especificación vigente](specs/current.md) y el [oráculo](tests/protected/oracle.mjs) para revisar una versión concreta.
 3. Las [verjas](docs/verjas.md) explican cómo activar los hooks y la protección remota. La [bitácora](docs/decisiones.md) explica las decisiones de este piloto.
 4. El [delta de ejemplo](changes/proposals/DELTA-ejemplo.json) ilustra una propuesta. La herramienta solo incorpora deltas registrados como aceptados.
+5. El [relevo del piloto](docs/relevo.md) identifica la revisión acordada, las pruebas y lo que queda por verificar.
 
 La aplicación principal sirve únicamente sus activos por la interfaz local. Las reglas no dependen de la pantalla ni de un modelo de IA en ejecución. La animación consume el estado del motor.
 
