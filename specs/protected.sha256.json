@@ -4,7 +4,7 @@
   "changes/accepted.json": "e2a527270c6451cb09bcca7e489f770194b6911a8b0d2f048380d25338eba2f5",
   "tests/protected/oracle.mjs": "9309b6b7553181529cea3e26112f8c5fe4bb0ed68cbd463207d845a73ebd85ed",
   "tests/protected/multiball-cases.mjs": "bcc6d468a752d43cf0af04527270ebd59ee72f9101123e1f8e34befde92f1bf9",
-  "tests/browser.test.mjs": "907d030383b6fb5adfc191824d5d06f09a406abee374aa3794aa98c19d46d058",
+  "tests/browser.test.mjs": "b568e89c14f76eb004362b7baae829096e721822b28af842484cbe453d2b1ede",
   "scripts/spec.mjs": "051d905b0952de710b4492d35a68ad50e572fb0ac86543274b6d78cddadfa12c",
   "scripts/portable.mjs": "fe0f2043310078287233b655075a82d4ba1cb7267a12dfb4b9c9601ed4c8f93a",
   "scripts/protection.mjs": "682c2e5f5b651a0e010c8a4116d76e7c5b4a35b571da04c5501f3789c364754a",

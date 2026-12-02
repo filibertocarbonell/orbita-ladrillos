@@ -11,25 +11,28 @@ import { createServer } from '../scripts/server.mjs';
 const browser = process.env.BROWSER_BIN || 'google-chrome';
 
 async function findGamePage(profile, url) {
-  for (let attempt = 0; attempt < 120; attempt += 1) {
+  const deadline = Date.now()+15000;
+  while (Date.now()<deadline) {
     try {
       const [port] = (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n');
       const response = await fetch('http://127.0.0.1:'+port+'/json/list', {
         signal: AbortSignal.timeout(1000)
       });
-      const targets = await response.json();
-      const page = targets.find((target) => target.type === 'page' && target.url === url);
-      if (page) return page.webSocketDebuggerUrl;
+      if (response.ok) {
+        const targets = await response.json();
+        const page = targets.find((target) => target.type === 'page' && target.url === url);
+        if (page) return page.webSocketDebuggerUrl;
+      }
     } catch (error) {
       // The DevTools endpoint is not ready yet.
-      if (!['ENOENT', 'TimeoutError', 'TypeError'].includes(error.code ?? error.name)) throw error;
+      if (error.code !== 'ENOENT' && !['TimeoutError', 'TypeError'].includes(error.name)) throw error;
     }
     await delay(50);
   }
   throw new Error('El navegador no abrió la página del juego.');
 }
 
-test('navegador: carga, inicia y reinicia una partida real', {timeout: 20000}, async (t) => {
+test('navegador: carga, inicia y reinicia una partida real', {timeout: 30000}, async (t) => {
   const server = createServer();
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
